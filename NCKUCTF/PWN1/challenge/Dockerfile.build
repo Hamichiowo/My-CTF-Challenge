@@ -1,0 +1,11 @@
+FROM ubuntu:20.04
+
+RUN apt update && apt install -y build-essential
+
+WORKDIR /build
+COPY chall.c .
+
+RUN gcc chall.c -o chall -no-pie -fno-stack-protector
+
+CMD ["cp", "/build/chall", "/output/chall"]
+
